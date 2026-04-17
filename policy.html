@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Policy Recommendations | CVS Health AI Policy Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fcfbf8;
+      --surface: #ffffff;
+      --text: #1b1b1b;
+      --muted: #5c5c5c;
+      --accent: #cc0000;
+      --border: #ececec;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --radius: 14px;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "DM Sans", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--max-width));
+      margin: 0 auto;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(252, 251, 248, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      min-height: 72px;
+      flex-wrap: wrap;
+      padding: 0.5rem 0;
+    }
+
+    .brand {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      color: var(--muted);
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #fff;
+      background: var(--accent);
+    }
+
+    .page-header {
+      padding: 4.8rem 0 2.2rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin-top: 0.9rem;
+      color: var(--muted);
+      max-width: 760px;
+      font-size: 1.1rem;
+    }
+
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .policy-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.2rem;
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+    }
+
+    .policy-number {
+      min-width: 2rem;
+      height: 2rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      line-height: 1;
+      margin-top: 0.1rem;
+    }
+
+    .policy-text {
+      margin: 0;
+      color: #2d2d2d;
+    }
+
+    .closing-note {
+      background: #fff5f5;
+      border: 1px solid #ffdede;
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+      margin-bottom: 3rem;
+      color: #303030;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1400;
+      width: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #cc0000, #ff5c5c);
+      box-shadow: 0 1px 8px rgba(204, 0, 0, 0.4);
+    }
+
+    .bg-orb {
+      position: fixed;
+      z-index: -1;
+      border-radius: 999px;
+      filter: blur(70px);
+      opacity: 0.22;
+      pointer-events: none;
+      animation: float 13s ease-in-out infinite;
+    }
+
+    .bg-orb.one {
+      width: 350px;
+      height: 350px;
+      background: #ffb5b5;
+      top: -120px;
+      right: -95px;
+    }
+
+    .bg-orb.two {
+      width: 320px;
+      height: 320px;
+      background: #ffd7d7;
+      bottom: -130px;
+      left: -100px;
+      animation-delay: -3s;
+    }
+
+    .tracker {
+      margin-bottom: 2rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      background: #fff;
+      padding: 1rem;
+    }
+
+    .tracker-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 0.7rem;
+    }
+
+    .tracker-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #f0f0f0;
+      overflow: hidden;
+    }
+
+    .tracker-fill {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #cc0000, #ff5a5a);
+      transition: width 0.25s ease;
+    }
+
+    .check-grid {
+      display: grid;
+      gap: 0.5rem;
+      margin-top: 0.9rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      color: #333;
+    }
+
+    .check-item input {
+      accent-color: #cc0000;
+      margin-top: 0.2rem;
+    }
+
+    .policy-notes {
+      margin-bottom: 2rem;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1rem 1.1rem;
+      color: #333;
+    }
+
+    .sources {
+      margin-bottom: 3rem;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1rem 1.1rem;
+    }
+
+    .sources h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.15rem;
+    }
+
+    .sources p {
+      margin: 0 0 0.55rem;
+      color: #333;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-13px); }
+      100% { transform: translateY(0); }
+    }
+
+    footer {
+      margin-top: 2rem;
+      border-top: 1px solid var(--border);
+      padding: 1.25rem 0 1.6rem;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .policy-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="bg-orb one"></div>
+  <div class="bg-orb two"></div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">CVS Health AI Policy Hub</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="surveillance.html">Surveillance</a>
+        <a class="nav-link" href="marketing.html">Marketing</a>
+        <a class="nav-link active" href="policy.html">Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-header reveal">
+      <h1>Policy Recommendations</h1>
+      <p class="subtitle">
+        Internal policy framework: use AI for support and efficiency, but enforce strong controls.
+      </p>
+    </section>
+
+    <section class="policy-notes reveal">
+      CVS can benefit from AI while minimizing harm by combining restricted use rules,
+      human oversight, employee training, transparent disclosure, and clear reporting channels for misuse or error.
+    </section>
+
+    <section class="policy-grid">
+      <article class="policy-card reveal">
+        <span class="policy-number">1</span>
+        <p class="policy-text">
+          Employees should never enter confidential patient information into external AI tools not approved by CVS.
+        </p>
+      </article>
+      <article class="policy-card reveal">
+        <span class="policy-number">2</span>
+        <p class="policy-text">
+          AI should function as a support tool only — no fully automated medical or healthcare decisions should be made without human oversight.
+        </p>
+      </article>
+      <article class="policy-card reveal">
+        <span class="policy-number">3</span>
+        <p class="policy-text">
+          CVS should create internal oversight teams to monitor AI systems for bias and accuracy.
+        </p>
+      </article>
+      <article class="policy-card reveal">
+        <span class="policy-number">4</span>
+        <p class="policy-text">
+          Employees should disclose when AI assists with reports or patient communications.
+        </p>
+      </article>
+      <article class="policy-card reveal">
+        <span class="policy-number">5</span>
+        <p class="policy-text">
+          CVS should establish a clear reporting process for flagging AI errors or misuse.
+        </p>
+      </article>
+    </section>
+
+    <section class="tracker reveal">
+      <div class="tracker-head">
+        <strong>Policy Adoption Tracker</strong>
+        <span id="policyCount">0/5 Completed</span>
+      </div>
+      <div class="tracker-bar">
+        <div class="tracker-fill" id="trackerFill"></div>
+      </div>
+      <div class="check-grid">
+        <label class="check-item"><input type="checkbox" class="policy-check"> External tool restrictions implemented</label>
+        <label class="check-item"><input type="checkbox" class="policy-check"> Human oversight standards documented</label>
+        <label class="check-item"><input type="checkbox" class="policy-check"> Bias and accuracy audit team appointed</label>
+        <label class="check-item"><input type="checkbox" class="policy-check"> AI-assisted disclosure language deployed</label>
+        <label class="check-item"><input type="checkbox" class="policy-check"> Incident reporting process launched</label>
+      </div>
+    </section>
+
+    <section class="closing-note reveal">
+      Responsible AI policy is not only a compliance requirement. It is central to patient trust, safety, and fair treatment.
+    </section>
+
+    <section class="sources reveal">
+      <h2>Works Cited</h2>
+      <p>Cloonan, Kelly. "CVS Health Boosts Guidance, Expects Momentum to Continue; The Healthcare Giant Says It Is Offering a New AI-Driven Platform That Aims to Bring Its Various Services into One App." The Wall Street Journal, 9 Dec. 2025. ProQuest, Quinnipiac University Library.</p>
+      <p>Japsen, Bruce. "CVS Health And Google Launch AI Business To 'Personalize Healthcare.'" Forbes, 5 Mar. 2026.</p>
+      <p>Novak, Laurie Lovett, et al. "Clinical Use of Artificial Intelligence Requires AI-Capable Organizations." JAMIA Open, vol. 6, no. 2, 2023, ooad028. https://doi.org/10.1093/jamiaopen/ooad028.</p>
+    </section>
+  </main>
+
+  <footer>
+    CVS Health AI Policy Hub — Built for MSS 240
+  </footer>
+
+  <script>
+    (function () {
+      var currentPath = window.location.pathname.split("/").pop() || "index.html";
+      document.querySelectorAll(".nav-link").forEach(function (link) {
+        if (link.getAttribute("href") === currentPath) {
+          link.classList.add("active");
+        } else {
+          link.classList.remove("active");
+        }
+      });
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      document.querySelectorAll(".reveal").forEach(function (el) {
+        observer.observe(el);
+      });
+
+      var progressBar = document.getElementById("scrollProgress");
+      window.addEventListener("scroll", function () {
+        var scrollTop = window.scrollY;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = progress + "%";
+      });
+
+      var checks = Array.prototype.slice.call(document.querySelectorAll(".policy-check"));
+      var fill = document.getElementById("trackerFill");
+      var counter = document.getElementById("policyCount");
+      function updateTracker() {
+        var completed = checks.filter(function (input) { return input.checked; }).length;
+        var percent = (completed / checks.length) * 100;
+        fill.style.width = percent + "%";
+        counter.textContent = completed + "/" + checks.length + " Completed";
+      }
+      checks.forEach(function (input) {
+        input.addEventListener("change", updateTracker);
+      });
+      updateTracker();
+    })();
+  </script>
+</body>
+</html>

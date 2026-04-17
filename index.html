@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CVS Health AI Policy Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fcfbf8;
+      --surface: #ffffff;
+      --text: #1b1b1b;
+      --muted: #5c5c5c;
+      --accent: #cc0000;
+      --border: #ececec;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --radius: 14px;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "DM Sans", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--max-width));
+      margin: 0 auto;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(252, 251, 248, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      min-height: 72px;
+      flex-wrap: wrap;
+      padding: 0.5rem 0;
+    }
+
+    .brand {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      color: var(--muted);
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #fff;
+      background: var(--accent);
+    }
+
+    .hero {
+      padding: 6rem 0 4.5rem;
+    }
+
+    .hero-panel {
+      background: linear-gradient(140deg, #ffffff 0%, #fff5f5 100%);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 6px);
+      padding: clamp(2rem, 4vw, 4rem);
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(2rem, 4.2vw, 3.2rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 780px;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.2vw, 1.2rem);
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1.8rem;
+      padding: 0.85rem 1.25rem;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 20px rgba(204, 0, 0, 0.25);
+    }
+
+    .cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(204, 0, 0, 0.32);
+    }
+
+    .section {
+      padding: 1rem 0 4rem;
+    }
+
+    .section h2 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.4rem, 2.2vw, 2rem);
+      letter-spacing: -0.01em;
+    }
+
+    .section-intro {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.1rem;
+    }
+
+    .card p {
+      margin: 0 0 1rem;
+      color: var(--muted);
+    }
+
+    .card .link {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1400;
+      width: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #cc0000, #ff5c5c);
+      box-shadow: 0 1px 8px rgba(204, 0, 0, 0.4);
+    }
+
+    .bg-orb {
+      position: fixed;
+      z-index: -1;
+      border-radius: 999px;
+      filter: blur(70px);
+      opacity: 0.25;
+      pointer-events: none;
+      animation: float 12s ease-in-out infinite;
+    }
+
+    .bg-orb.one {
+      width: 380px;
+      height: 380px;
+      background: #ff6b6b;
+      top: -130px;
+      right: -80px;
+    }
+
+    .bg-orb.two {
+      width: 320px;
+      height: 320px;
+      background: #ffbdbd;
+      bottom: -140px;
+      left: -90px;
+      animation-delay: -4s;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.15rem;
+    }
+
+    .stat-value {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      margin-top: 0.35rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .explorer {
+      margin-top: 2.5rem;
+      padding: 1.4rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .explorer-controls {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.95rem;
+    }
+
+    .topic-btn {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--muted);
+      padding: 0.45rem 0.85rem;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .topic-btn.active,
+    .topic-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .topic-panel {
+      display: none;
+      color: #2d2d2d;
+      border-top: 1px solid var(--border);
+      padding-top: 0.95rem;
+    }
+
+    .topic-panel.active {
+      display: block;
+    }
+
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-15px);
+      }
+      100% {
+        transform: translateY(0);
+      }
+    }
+
+    footer {
+      margin-top: 2rem;
+      border-top: 1px solid var(--border);
+      padding: 1.25rem 0 1.6rem;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-inner {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="bg-orb one"></div>
+  <div class="bg-orb two"></div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">CVS Health AI Policy Hub</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link active" href="index.html">Home</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="surveillance.html">Surveillance</a>
+        <a class="nav-link" href="marketing.html">Marketing</a>
+        <a class="nav-link" href="policy.html">Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container reveal">
+      <div class="hero-panel">
+        <h1>AI at CVS Health: Innovation, Surveillance, and What They're Not Telling You</h1>
+        <p>
+          A policy hub examining how one of America's largest healthcare companies is deploying
+          artificial intelligence — and why it matters for patients.
+        </p>
+        <a class="cta" href="about.html">Explore the About Page</a>
+      </div>
+    </section>
+
+    <section class="section container reveal">
+      <div class="stats-grid">
+        <article class="stat-card reveal">
+          <div class="stat-value" data-counter="4">0</div>
+          <div class="stat-label">Major CVS business arms covered here: pharmacy, clinics, PBM, and insurance</div>
+        </article>
+        <article class="stat-card reveal">
+          <div class="stat-value" data-counter="2">0</div>
+          <div class="stat-label">Core governance sources used in this hub (Japsen; Novak et al.)</div>
+        </article>
+        <article class="stat-card reveal">
+          <div class="stat-value" data-counter="5">0</div>
+          <div class="stat-label">Required internal policy rules proposed for responsible AI use at CVS</div>
+        </article>
+      </div>
+
+      <h2>Start Exploring the Hub</h2>
+      <p class="section-intro">
+        This site examines how CVS can use AI to improve operations and patient engagement,
+        but only with strict privacy, human oversight, transparency, and accountability protections.
+      </p>
+      <div class="card-grid">
+        <article class="card reveal tilt-card">
+          <h3>About CVS &amp; AI</h3>
+          <p>Defines AI in the CVS context, explains where it is used, and why employee understanding matters.</p>
+          <a class="link" href="about.html">Read More</a>
+        </article>
+        <article class="card reveal tilt-card">
+          <h3>Corporate Surveillance</h3>
+          <p>Shows how data flows from pharmacy, clinic, and Aetna systems into one large ecosystem.</p>
+          <a class="link" href="surveillance.html">Read More</a>
+        </article>
+        <article class="card reveal tilt-card">
+          <h3>How CVS Markets AI</h3>
+          <p>Compares positive AI messaging with overlooked risks like bias, privacy harm, and unclear accountability.</p>
+          <a class="link" href="marketing.html">Read More</a>
+        </article>
+      </div>
+
+      <div class="explorer reveal">
+        <h3>Interactive Issue Explorer</h3>
+        <div class="explorer-controls">
+          <button class="topic-btn active" data-topic="privacy">Privacy</button>
+          <button class="topic-btn" data-topic="bias">Bias</button>
+          <button class="topic-btn" data-topic="accountability">Accountability</button>
+        </div>
+        <div class="topic-panel active" data-topic-panel="privacy">
+          CVS handles highly sensitive patient information. Employees should never place confidential data into unapproved external AI tools.
+        </div>
+        <div class="topic-panel" data-topic-panel="bias">
+          AI can return misleading or unequal results when trained on flawed data. Regular bias and accuracy review is required to reduce harm.
+        </div>
+        <div class="topic-panel" data-topic-panel="accountability">
+          AI should support, not replace, professionals. Human review, disclosure, and reporting channels are key accountability measures.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    CVS Health AI Policy Hub — Built for MSS 240
+  </footer>
+
+  <script>
+    (function () {
+      var currentPath = window.location.pathname.split("/").pop() || "index.html";
+      document.querySelectorAll(".nav-link").forEach(function (link) {
+        if (link.getAttribute("href") === currentPath) {
+          link.classList.add("active");
+        } else {
+          link.classList.remove("active");
+        }
+      });
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      document.querySelectorAll(".reveal").forEach(function (el) {
+        observer.observe(el);
+      });
+
+      var progressBar = document.getElementById("scrollProgress");
+      window.addEventListener("scroll", function () {
+        var scrollTop = window.scrollY;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = progress + "%";
+      });
+
+      var counterObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var target = Number(entry.target.getAttribute("data-counter"));
+          var start = 0;
+          var duration = 1000;
+          var startTime = null;
+          function update(ts) {
+            if (!startTime) startTime = ts;
+            var progress = Math.min((ts - startTime) / duration, 1);
+            entry.target.textContent = Math.floor(progress * (target - start) + start);
+            if (progress < 1) requestAnimationFrame(update);
+          }
+          requestAnimationFrame(update);
+          counterObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.6 });
+
+      document.querySelectorAll("[data-counter]").forEach(function (counter) {
+        counterObserver.observe(counter);
+      });
+
+      document.querySelectorAll(".topic-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var topic = btn.getAttribute("data-topic");
+          document.querySelectorAll(".topic-btn").forEach(function (node) {
+            node.classList.toggle("active", node === btn);
+          });
+          document.querySelectorAll("[data-topic-panel]").forEach(function (panel) {
+            panel.classList.toggle("active", panel.getAttribute("data-topic-panel") === topic);
+          });
+        });
+      });
+
+      document.querySelectorAll(".tilt-card").forEach(function (card) {
+        card.addEventListener("mousemove", function (event) {
+          var bounds = card.getBoundingClientRect();
+          var x = event.clientX - bounds.left;
+          var y = event.clientY - bounds.top;
+          var rotateY = ((x / bounds.width) - 0.5) * 8;
+          var rotateX = ((y / bounds.height) - 0.5) * -8;
+          card.style.transform = "perspective(900px) rotateX(" + rotateX + "deg) rotateY(" + rotateY + "deg)";
+        });
+        card.addEventListener("mouseleave", function () {
+          card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
